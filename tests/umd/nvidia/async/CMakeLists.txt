@@ -1,0 +1,217 @@
+enable_language(CUDA)
+find_package(CUDAToolkit REQUIRED)
+
+add_executable(test_nv_osdi_async_allocator
+  test_osdi_async_allocator.cu
+)
+target_include_directories(test_nv_osdi_async_allocator PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/include)
+target_include_directories(test_nv_osdi_async_allocator PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/src/core)
+target_include_directories(test_nv_osdi_async_allocator PRIVATE ${CUDAToolkit_INCLUDE_DIRS})
+target_link_libraries(test_nv_osdi_async_allocator PRIVATE pagemold_core CUDA::cudart CUDA::cuda_driver)
+add_test(NAME test_nv_osdi_async_allocator COMMAND test_nv_osdi_async_allocator)
+set_tests_properties(test_nv_osdi_async_allocator PROPERTIES LABELS "nv;osdi;async;allocator" SKIP_RETURN_CODE 77)
+
+add_executable(test_nv_osdi_async_cross_stream_mixed
+  test_osdi_async_cross_stream_mixed.cu
+)
+target_include_directories(test_nv_osdi_async_cross_stream_mixed PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/include)
+target_include_directories(test_nv_osdi_async_cross_stream_mixed PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/src/core)
+target_include_directories(test_nv_osdi_async_cross_stream_mixed PRIVATE ${CUDAToolkit_INCLUDE_DIRS})
+target_link_libraries(test_nv_osdi_async_cross_stream_mixed PRIVATE pagemold_core CUDA::cudart CUDA::cuda_driver)
+
+add_test(NAME test_nv_osdi_async_cross_stream_mixed_smoke
+  COMMAND test_nv_osdi_async_cross_stream_mixed --profile=small --iters=16 --streams=2)
+set_tests_properties(test_nv_osdi_async_cross_stream_mixed_smoke PROPERTIES
+  LABELS "nv;osdi;async;allocator;asynccurve"
+  SKIP_RETURN_CODE 77
+)
+
+add_test(NAME test_nv_osdi_async_cross_stream_mixed_medium
+  COMMAND test_nv_osdi_async_cross_stream_mixed --profile=medium --iters=64 --streams=2)
+set_tests_properties(test_nv_osdi_async_cross_stream_mixed_medium PROPERTIES
+  LABELS "nv;osdi;async;allocator;asynccurve"
+  SKIP_RETURN_CODE 77
+)
+
+add_test(NAME test_nv_osdi_async_cross_stream_mixed
+  COMMAND test_nv_osdi_async_cross_stream_mixed --profile=medium --iters=64 --streams=2)
+set_tests_properties(test_nv_osdi_async_cross_stream_mixed PROPERTIES
+  LABELS "nv;osdi;async;allocator;asynccurve"
+  SKIP_RETURN_CODE 77
+)
+
+add_test(NAME test_nv_osdi_async_cross_stream_mixed_stress
+  COMMAND test_nv_osdi_async_cross_stream_mixed --profile=stress --iters=128 --streams=4)
+set_tests_properties(test_nv_osdi_async_cross_stream_mixed_stress PROPERTIES
+  LABELS "nv;osdi;async;allocator;asynccurve"
+  SKIP_RETURN_CODE 77
+)
+
+add_executable(test_nv_osdi_async_cross_stream_minimal
+  test_osdi_async_cross_stream_minimal.cu
+)
+target_include_directories(test_nv_osdi_async_cross_stream_minimal PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/include)
+target_include_directories(test_nv_osdi_async_cross_stream_minimal PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/src/core)
+target_include_directories(test_nv_osdi_async_cross_stream_minimal PRIVATE ${CUDAToolkit_INCLUDE_DIRS})
+target_link_libraries(test_nv_osdi_async_cross_stream_minimal PRIVATE pagemold_core CUDA::cudart CUDA::cuda_driver)
+
+add_test(NAME test_nv_osdi_async_cross_stream_minimal_same
+  COMMAND test_nv_osdi_async_cross_stream_minimal --mode=same --iters=32)
+set_tests_properties(test_nv_osdi_async_cross_stream_minimal_same PROPERTIES
+  LABELS "nv;osdi;async;allocator;asyncdiag"
+  SKIP_RETURN_CODE 77
+)
+
+add_test(NAME test_nv_osdi_async_cross_stream_minimal_cross
+  COMMAND test_nv_osdi_async_cross_stream_minimal --mode=cross --iters=32)
+set_tests_properties(test_nv_osdi_async_cross_stream_minimal_cross PROPERTIES
+  LABELS "nv;osdi;async;allocator;asyncdiag"
+  SKIP_RETURN_CODE 77
+)
+
+add_executable(test_nv_osdi_async_runtime_compat_small_pool_stress
+  test_osdi_async_runtime_compat_small_pool_stress.cu
+)
+target_include_directories(test_nv_osdi_async_runtime_compat_small_pool_stress PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/include)
+target_include_directories(test_nv_osdi_async_runtime_compat_small_pool_stress PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/src/core)
+target_include_directories(test_nv_osdi_async_runtime_compat_small_pool_stress PRIVATE ${CUDAToolkit_INCLUDE_DIRS})
+target_link_libraries(test_nv_osdi_async_runtime_compat_small_pool_stress PRIVATE pagemold_core CUDA::cudart CUDA::cuda_driver)
+
+add_test(NAME test_nv_osdi_async_runtime_compat_small_pool_stress
+  COMMAND test_nv_osdi_async_runtime_compat_small_pool_stress)
+set_tests_properties(test_nv_osdi_async_runtime_compat_small_pool_stress PROPERTIES
+  LABELS "nv;osdi;async;allocator;asyncdiag;runtimecompat;smallpool"
+  SKIP_RETURN_CODE 77
+)
+
+add_executable(test_nv_osdi_async_runtime_compat_multi_page
+  test_osdi_async_runtime_compat_multi_page.cu
+)
+target_include_directories(test_nv_osdi_async_runtime_compat_multi_page PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/include)
+target_include_directories(test_nv_osdi_async_runtime_compat_multi_page PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/src/core)
+target_include_directories(test_nv_osdi_async_runtime_compat_multi_page PRIVATE ${CUDAToolkit_INCLUDE_DIRS})
+target_link_libraries(test_nv_osdi_async_runtime_compat_multi_page PRIVATE pagemold_core CUDA::cudart CUDA::cuda_driver)
+
+add_test(NAME test_nv_osdi_async_runtime_compat_multi_page
+  COMMAND test_nv_osdi_async_runtime_compat_multi_page)
+set_tests_properties(test_nv_osdi_async_runtime_compat_multi_page PROPERTIES
+  LABELS "nv;osdi;async;allocator;asyncdiag;runtimecompat"
+  SKIP_RETURN_CODE 77
+)
+
+add_executable(test_nv_osdi_async_runtime_compat_compute_chain
+  test_osdi_async_runtime_compat_compute_chain.cu
+)
+target_include_directories(test_nv_osdi_async_runtime_compat_compute_chain PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/include)
+target_include_directories(test_nv_osdi_async_runtime_compat_compute_chain PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/src/core)
+target_include_directories(test_nv_osdi_async_runtime_compat_compute_chain PRIVATE ${CUDAToolkit_INCLUDE_DIRS})
+target_link_libraries(test_nv_osdi_async_runtime_compat_compute_chain PRIVATE pagemold_core CUDA::cudart CUDA::cuda_driver)
+
+add_test(NAME test_nv_osdi_async_runtime_compat_compute_chain
+  COMMAND test_nv_osdi_async_runtime_compat_compute_chain)
+set_tests_properties(test_nv_osdi_async_runtime_compat_compute_chain PROPERTIES
+  LABELS "nv;osdi;async;allocator;asyncdiag;runtimecompat"
+  SKIP_RETURN_CODE 77
+)
+
+add_executable(test_nv_osdi_async_runtime_compat_interior_pointer
+  test_osdi_async_runtime_compat_interior_pointer.cu
+)
+target_include_directories(test_nv_osdi_async_runtime_compat_interior_pointer PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/include)
+target_include_directories(test_nv_osdi_async_runtime_compat_interior_pointer PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/src/core)
+target_include_directories(test_nv_osdi_async_runtime_compat_interior_pointer PRIVATE ${CUDAToolkit_INCLUDE_DIRS})
+target_link_libraries(test_nv_osdi_async_runtime_compat_interior_pointer PRIVATE pagemold_core CUDA::cudart CUDA::cuda_driver CUDA::cublas)
+
+add_test(NAME test_nv_osdi_async_runtime_compat_interior_pointer
+  COMMAND test_nv_osdi_async_runtime_compat_interior_pointer)
+set_tests_properties(test_nv_osdi_async_runtime_compat_interior_pointer PROPERTIES
+  LABELS "nv;osdi;async;allocator;asyncdiag;runtimecompat;smallpool;interiorptr"
+  SKIP_RETURN_CODE 77
+)
+
+add_executable(test_nv_osdi_async_runtime_compat_small_pool_record_stream
+  test_osdi_async_runtime_compat_small_pool_record_stream.cu
+)
+target_include_directories(test_nv_osdi_async_runtime_compat_small_pool_record_stream PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/include)
+target_include_directories(test_nv_osdi_async_runtime_compat_small_pool_record_stream PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/src/core)
+target_include_directories(test_nv_osdi_async_runtime_compat_small_pool_record_stream PRIVATE ${CUDAToolkit_INCLUDE_DIRS})
+target_link_libraries(test_nv_osdi_async_runtime_compat_small_pool_record_stream PRIVATE pagemold_core CUDA::cudart CUDA::cuda_driver CUDA::cublas)
+
+add_test(NAME test_nv_osdi_async_runtime_compat_small_pool_record_stream
+  COMMAND test_nv_osdi_async_runtime_compat_small_pool_record_stream)
+set_tests_properties(test_nv_osdi_async_runtime_compat_small_pool_record_stream PROPERTIES
+  LABELS "nv;osdi;async;allocator;asyncdiag;runtimecompat;smallpool"
+  SKIP_RETURN_CODE 77
+)
+
+add_executable(test_nv_osdi_runtime_compat_pointer_attrs
+  test_osdi_runtime_compat_pointer_attrs.cu
+)
+target_include_directories(test_nv_osdi_runtime_compat_pointer_attrs PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/include)
+target_include_directories(test_nv_osdi_runtime_compat_pointer_attrs PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/src/core)
+target_include_directories(test_nv_osdi_runtime_compat_pointer_attrs PRIVATE ${CUDAToolkit_INCLUDE_DIRS})
+target_link_libraries(test_nv_osdi_runtime_compat_pointer_attrs PRIVATE pagemold_core CUDA::cudart CUDA::cuda_driver)
+
+add_test(NAME test_nv_osdi_runtime_compat_pointer_attrs
+  COMMAND test_nv_osdi_runtime_compat_pointer_attrs)
+set_tests_properties(test_nv_osdi_runtime_compat_pointer_attrs PROPERTIES
+  LABELS "nv;osdi;async;allocator;asyncdiag;runtimecompat;ptrdiag"
+  SKIP_RETURN_CODE 77
+)
+
+add_executable(test_nv_osdi_async_runtime_compat_copy_reduce
+  test_osdi_async_runtime_compat_copy_reduce.cu
+)
+target_include_directories(test_nv_osdi_async_runtime_compat_copy_reduce PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/include)
+target_include_directories(test_nv_osdi_async_runtime_compat_copy_reduce PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/src/core)
+target_include_directories(test_nv_osdi_async_runtime_compat_copy_reduce PRIVATE ${CUDAToolkit_INCLUDE_DIRS})
+target_link_libraries(test_nv_osdi_async_runtime_compat_copy_reduce PRIVATE pagemold_core CUDA::cudart CUDA::cuda_driver)
+
+add_test(NAME test_nv_osdi_async_runtime_compat_copy_reduce
+  COMMAND test_nv_osdi_async_runtime_compat_copy_reduce)
+set_tests_properties(test_nv_osdi_async_runtime_compat_copy_reduce PROPERTIES
+  LABELS "nv;osdi;async;allocator;asyncdiag;runtimecompat;copyengine"
+  SKIP_RETURN_CODE 77
+)
+
+add_executable(test_nv_osdi_async_runtime_compat_cublas_gemm
+  test_osdi_async_runtime_compat_cublas_gemm.cu
+)
+target_include_directories(test_nv_osdi_async_runtime_compat_cublas_gemm PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/include)
+target_include_directories(test_nv_osdi_async_runtime_compat_cublas_gemm PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/src/core)
+target_include_directories(test_nv_osdi_async_runtime_compat_cublas_gemm PRIVATE ${CUDAToolkit_INCLUDE_DIRS})
+target_link_libraries(test_nv_osdi_async_runtime_compat_cublas_gemm PRIVATE pagemold_core CUDA::cudart CUDA::cuda_driver CUDA::cublas)
+
+add_test(NAME test_nv_osdi_async_runtime_compat_cublas_gemm
+  COMMAND test_nv_osdi_async_runtime_compat_cublas_gemm)
+set_tests_properties(test_nv_osdi_async_runtime_compat_cublas_gemm PROPERTIES
+  LABELS "nv;osdi;async;allocator;asyncdiag;runtimecompat;cublas"
+  SKIP_RETURN_CODE 77
+)
+
+add_executable(test_nv_osdi_async_runtime_compat_mixed_compute
+  test_osdi_async_runtime_compat_mixed_compute.cu
+)
+target_include_directories(test_nv_osdi_async_runtime_compat_mixed_compute PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/include)
+target_include_directories(test_nv_osdi_async_runtime_compat_mixed_compute PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/src/core)
+target_include_directories(test_nv_osdi_async_runtime_compat_mixed_compute PRIVATE ${CUDAToolkit_INCLUDE_DIRS})
+target_link_libraries(test_nv_osdi_async_runtime_compat_mixed_compute PRIVATE pagemold_core CUDA::cudart CUDA::cuda_driver)
+
+add_test(NAME test_nv_osdi_async_runtime_compat_mixed_compute
+  COMMAND test_nv_osdi_async_runtime_compat_mixed_compute)
+set_tests_properties(test_nv_osdi_async_runtime_compat_mixed_compute PROPERTIES
+  LABELS "nv;osdi;async;allocator;asyncdiag;runtimecompat"
+  SKIP_RETURN_CODE 77
+)
+
+function(add_nv_osdi_async_umd_test target_name source_file)
+  add_executable(${target_name} ${source_file})
+  target_include_directories(${target_name} PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/include)
+  target_include_directories(${target_name} PRIVATE ${CUDAToolkit_INCLUDE_DIRS})
+  target_link_libraries(${target_name} PRIVATE umd pagemold_custom CUDA::cudart CUDA::cuda_driver)
+  add_test(NAME ${target_name} COMMAND ${target_name})
+  set_tests_properties(${target_name} PROPERTIES LABELS "nv;osdi;async")
+endfunction()
+
+add_nv_osdi_async_umd_test(test_nv_osdi_umd_map_async test_osdi_umd_map_async.cu)
+add_nv_osdi_async_umd_test(test_nv_osdi_umd_unmap_async test_osdi_umd_unmap_async.cu)

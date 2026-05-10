@@ -1,0 +1,6 @@
+BENCH_CONFIG,kind=map_multi_gpu_sweep,iters=3,warmup=1,gpus=4,max_mib=128,points=4
+size_mib,cuda_map_mean_us,cuda_map_p50_us,cuda_map_p95_us,osdi_map_mean_us,osdi_map_p50_us,osdi_map_p95_us
+2,296.197,271.828,481.596,15.845,12.714,22.951
+16,2049.617,1603.751,3252.084,17.084,13.220,25.631
+64,5711.775,4298.898,10479.075,16.617,13.838,23.709
+128,8849.100,3860.256,19616.909,16.327,12.759,24.031

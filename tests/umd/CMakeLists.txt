@@ -1,0 +1,5 @@
+if(PAGEMOLD_BACKEND STREQUAL "CUDA")
+  add_subdirectory(nvidia)
+elseif(PAGEMOLD_BACKEND STREQUAL "HIP")
+  add_subdirectory(amd)
+endif()

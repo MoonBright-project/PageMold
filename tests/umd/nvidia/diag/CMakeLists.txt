@@ -1,0 +1,15 @@
+enable_language(CUDA)
+find_package(CUDAToolkit REQUIRED)
+
+add_executable(test_nv_osdi_umd_export_user_pgt_no_nvassert
+  test_osdi_umd_export_user_pgt_no_nvassert.cu
+)
+target_include_directories(test_nv_osdi_umd_export_user_pgt_no_nvassert PRIVATE ${PROJECT_SOURCE_DIR}/pagemold/include)
+target_include_directories(test_nv_osdi_umd_export_user_pgt_no_nvassert PRIVATE ${CUDAToolkit_INCLUDE_DIRS})
+target_link_libraries(test_nv_osdi_umd_export_user_pgt_no_nvassert PRIVATE umd pagemold_custom CUDA::cudart CUDA::cuda_driver)
+add_test(NAME test_nv_osdi_umd_export_user_pgt_no_nvassert COMMAND test_nv_osdi_umd_export_user_pgt_no_nvassert)
+set_tests_properties(test_nv_osdi_umd_export_user_pgt_no_nvassert PROPERTIES LABELS "nv;osdi;diag" SKIP_RETURN_CODE 77)
+
+add_executable(test_nv_osdi_no_nvassert_log test_osdi_no_nvassert_log.cpp)
+add_test(NAME test_nv_osdi_no_nvassert_log COMMAND test_nv_osdi_no_nvassert_log)
+set_tests_properties(test_nv_osdi_no_nvassert_log PROPERTIES LABELS "nv;osdi;diag" SKIP_RETURN_CODE 77)

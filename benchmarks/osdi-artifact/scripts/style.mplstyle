@@ -1,0 +1,22 @@
+axes.titlesize: 8
+axes.labelsize: 8
+axes.labelpad: 2
+axes.spines.top: False
+axes.spines.right: False
+axes.axisbelow: True
+
+xtick.labelsize: 7
+ytick.labelsize: 7
+xtick.major.pad: 1
+ytick.major.pad: 1
+
+legend.fontsize: 6.5
+legend.handletextpad: 0.4
+legend.columnspacing: 0.9
+
+font.size: 8
+font.family: serif
+font.serif: Times New Roman, DejaVu Serif
+
+lines.linewidth: 1.1
+savefig.bbox: tight

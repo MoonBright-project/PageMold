@@ -1,0 +1,8 @@
+[submodule "kmd/nvgpu/open-gpu-kernel-modules"]
+	path = kmd/nvgpu/open-gpu-kernel-modules
+	url = git@github.com:LinkZyy/open-gpu-kernel-modules.git
+	branch = main
+[submodule "kmd/amdgpu/PageMold-ROCm-Backend"]
+	path = kmd/amdgpu/PageMold-ROCm-Backend
+	url = git@github.com:LinkZyy/PageMold-ROCm-Backend.git
+	branch = main
